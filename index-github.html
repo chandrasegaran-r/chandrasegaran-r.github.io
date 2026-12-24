@@ -120,11 +120,30 @@
   .stat span{color:var(--faint);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 
   .photo-wrap{position:relative;justify-self:center;width:min(370px,86vw);animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  /* Dark gradient panel + blue-pink glow behind the photo */
+  .photo-wrap::before{
+    content:"";position:absolute;z-index:0;inset:16px -16px -16px 16px;
+    border-radius:30px;
+    background:linear-gradient(155deg,rgba(56,189,248,.55),rgba(167,139,250,.45) 52%,rgba(244,114,182,.5));
+    box-shadow:-22px 22px 52px rgba(56,189,248,.32),22px 22px 52px rgba(244,114,182,.26);
+  }
+  .photo-wrap::after{
+    content:"";position:absolute;z-index:0;inset:8% -8% -6% -8%;
+    border-radius:50%;pointer-events:none;
+    background:
+      radial-gradient(closest-side at 28% 30%,rgba(56,189,248,.45),transparent),
+      radial-gradient(closest-side at 76% 78%,rgba(244,114,182,.38),transparent);
+    filter:blur(34px);
+  }
   .photo-frame{position:relative;z-index:1}
+  .photo-frame::after{
+    content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+    background:linear-gradient(180deg,transparent 52%,rgba(6,13,31,.28) 78%,rgba(6,13,31,.62));
+  }
   .photo-wrap img{
     display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center;
     border-radius:30px;border:1px solid rgba(56,189,248,.4);
-    box-shadow:0 24px 48px rgba(2,6,23,.35);
+    box-shadow:0 24px 48px rgba(2,6,23,.45),-16px 16px 44px rgba(56,189,248,.28),16px 16px 44px rgba(244,114,182,.22);
     filter:none;opacity:1;
   }
   .photo-chip{
